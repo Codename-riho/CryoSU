@@ -52,11 +52,13 @@ import org.cryosu.cryosu.ui.component.SwipeableSnackbarHost
 import org.cryosu.cryosu.ui.component.settings.AppBackButton
 import org.cryosu.cryosu.ui.navigation.LocalNavigator
 import org.cryosu.cryosu.ui.screen.susfs.subpages.OpenRedirectTab
+import org.cryosu.cryosu.ui.screen.susfs.subpages.PriorityUidFilterTab
 import org.cryosu.cryosu.ui.screen.susfs.subpages.StandardFeaturesTab
 import org.cryosu.cryosu.ui.screen.susfs.subpages.StatusTab
 import org.cryosu.cryosu.ui.screen.susfs.subpages.SusKstatTab
 import org.cryosu.cryosu.ui.screen.susfs.subpages.SusMapTab
 import org.cryosu.cryosu.ui.screen.susfs.subpages.SusPathTab
+import org.cryosu.cryosu.ui.screen.susfs.subpages.SusPathUidFilterTab
 import org.cryosu.cryosu.ui.theme.CardConfig
 import org.cryosu.cryosu.ui.theme.ThemeConfig
 import org.cryosu.cryosu.ui.theme.blurEffect
@@ -197,6 +199,26 @@ fun SuSFSConfigScreen() {
             title = stringResource(R.string.susfs_tab_sus_map),
         ) { innerPadding, nestedScrollConnection ->
             SusMapTab(
+                nestedScrollConnection = nestedScrollConnection,
+                innerPadding = innerPadding,
+                onRegisterRefresh = onRegisterRefresh,
+            )
+        },
+        SuSFSConfigSubpage(
+            requirePersist = true,
+            title = stringResource(R.string.susfs_priority_uid_filter_title),
+        ) { innerPadding, nestedScrollConnection ->
+            PriorityUidFilterTab(
+                nestedScrollConnection = nestedScrollConnection,
+                innerPadding = innerPadding,
+                onRegisterRefresh = onRegisterRefresh,
+            )
+        },
+        SuSFSConfigSubpage(
+            requirePersist = true,
+            title = stringResource(R.string.susfs_sus_path_uid_filter_title),
+        ) { innerPadding, nestedScrollConnection ->
+            SusPathUidFilterTab(
                 nestedScrollConnection = nestedScrollConnection,
                 innerPadding = innerPadding,
                 onRegisterRefresh = onRegisterRefresh,
