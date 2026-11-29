@@ -282,7 +282,6 @@
     <string name="jailbreak_flash_warning_countdown">Lanjutkan (%1$d)</string>
     <string name="settings_auto_jailbreak">Jailbreak otomatis</string>
     <string name="settings_auto_jailbreak_summary">Gunakan magica secara otomatis untuk meningkatkan hak akses ketika SELinux Permisif terdeteksi saat boot. Memerlukan izin mulai otomatis untuk aplikasi ini.</string>
-    <string name="settings_adb_root_summary">Jalankan daemon adbd dengan hak akses root</string>
     <string name="settings_selinux_hide">Sembunyikan modifikasi SELinux</string>
     <string name="settings_selinux_hide_summary">Cegah aplikasi mendeteksi modifikasi SELinux</string>
     <string name="settings_selinux_hide_reboot_required">Mulai ulang untuk menerapkan perubahan</string>

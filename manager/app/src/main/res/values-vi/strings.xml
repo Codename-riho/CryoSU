@@ -290,7 +290,6 @@
     <string name="jailbreak_flash_warning_countdown">Tiếp tục (%1$d)</string>
     <string name="settings_auto_jailbreak">Tự động jailbreak</string>
     <string name="settings_auto_jailbreak_summary">Tự động sử dụng Magica để nâng cấp quyền khi phát hiện chế độ SELinux linh hoạt (Permissive SELinux) trong quá trình khởi động. Yêu cầu cấp quyền tự khởi động cho ứng dụng này.</string>
-    <string name="settings_adb_root_summary">Chạy daemon adbd với quyền root</string>
     <string name="settings_selinux_hide">Ẩn sửa đổi SELinux</string>
     <string name="settings_selinux_hide_summary">Ngăn chặn các ứng dụng khỏi phát hiện các sửa đổi SELinux</string>
     <string name="settings_selinux_hide_reboot_required">Khởi động lại để áp dụng thay đổi</string>

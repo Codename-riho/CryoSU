@@ -82,7 +82,6 @@
     <string name="jailbreak_flash_warning_countdown">Продолжить (%1$d)</string>
     <string name="settings_auto_jailbreak">Автоматический Jailbreak</string>
     <string name="settings_auto_jailbreak_summary">Автоматически повышать права через Magica, если при загрузке обнаружен разрешающий режим SELinux (Permissive). Требуется предоставить приложению разрешение на автозапуск.</string>
-    <string name="settings_adb_root_summary">Запустить сервис adbd с Root правами</string>
     <string name="settings_selinux_hide">Скрыть модификации SELinux</string>
     <string name="settings_selinux_hide_summary">Предотвратить обнаружение приложениями изменений SELinux</string>
     <string name="settings_selinux_hide_reboot_required">Перезагрузите для применения изменений</string>

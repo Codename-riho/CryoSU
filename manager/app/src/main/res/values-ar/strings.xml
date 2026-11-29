@@ -234,7 +234,6 @@
     <string name="conflict_with_apatch">تم رصد مدير APatch، كل شيء قد يتوقف عن العمل.</string>
     <string name="module_action_success">تم تنفيذ عمل الإضافة بنجاح.</string>
     <string name="metamodule_uninstall_confirm">هل أنت متأكد من رغبتك في إلغاء تثبيت الإضافة %s؟ سيؤثر هذا الإجراء على جميع الإضافات، ولن تعمل بعض الميزات التي توفرها الإضافة المتعددة metamodule (مثل التثبيت)</string>
-    <string name="settings_adb_root_summary">قم بتشغيل خدمة adbd بصلاحيات مستخدم روت</string>
     <string name="settings_selinux_hide">أخفي تعديلات SELinux</string>
     <string name="settings_selinux_hide_summary">إمنع التطبيقات من اكتشاف التعديلات على SELinux</string>
     <string name="debug_version_notice">انت تستخدم نسخة المطورين من التطبيق، اذا لم تكن تعلم ماهي نسخة المطورين انتقل الى نسخة الإصدار الرسمي فوراً</string>

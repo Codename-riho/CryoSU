@@ -102,9 +102,6 @@ enum Commands {
     /// Install KernelSU userspace component to system
     Install {
         #[arg(long, default_value = None)]
-        libadbroot: Option<PathBuf>,
-
-        #[arg(long, default_value = None)]
         data_path: Option<PathBuf>,
     },
 
@@ -481,7 +478,7 @@ enum Profile {
 enum Feature {
     /// Get feature value and support status
     Get {
-        /// Feature ID or name (su_compat, kernel_umount, sulog, adb_root, selinux_hide, shell_su_adb_only)
+        /// Feature ID or name (su_compat, kernel_umount, sulog, selinux_hide, shell_su_adb_only)
         id: String,
         /// Read from config file
         #[arg(long, default_value_t = false)]
@@ -501,7 +498,7 @@ enum Feature {
 
     /// Check feature status (supported/unsupported/managed/forced)
     Check {
-        /// Feature ID or name (su_compat, kernel_umount, sulog, adb_root, selinux_hide, shell_su_adb_only)
+        /// Feature ID or name (su_compat, kernel_umount, sulog, selinux_hide, shell_su_adb_only)
         id: String,
     },
 
@@ -739,10 +736,7 @@ pub fn run() -> Result<()> {
                 }
             }
         }
-        Commands::Install {
-            libadbroot,
-            data_path,
-        } => utils::install(libadbroot, data_path),
+        Commands::Install { data_path } => utils::install(data_path),
         Commands::Unload => crate::android::unload::unload(),
         Commands::Uninstall { package_name } => utils::uninstall(&package_name),
         Commands::Sepolicy { command } => match command {

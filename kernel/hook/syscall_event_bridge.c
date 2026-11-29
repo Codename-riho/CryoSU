@@ -21,7 +21,6 @@
 #include "sulog/event.h"
 #include "hook/syscall_hook.h"
 #include "hook/syscall_event_bridge.h"
-#include "feature/adb_root.h"
 #include "preinit/preinit.h"
 
 #include "compat/kernel_compat.h"
@@ -104,11 +103,6 @@ static long __nocfi ksu_hook_execve_common(int orig_nr, const struct pt_regs *re
 
     if (current->pid != 1 && current_is_init) {
         ksu_handle_init_mark_tracker(filename_user);
-        ret = execveat ? ksu_adb_root_handle_execveat_tracepoint((struct pt_regs *)regs) :
-                         ksu_adb_root_handle_execve_tracepoint((struct pt_regs *)regs);
-        if (ret) {
-            pr_err("adb root failed: %ld\n", ret);
-        }
     } else if (static_branch_likely(&ksu_su_compat_enabled)) {
         ret = execveat ? ksu_handle_execveat_sucompat_internal(filename_user, orig_nr, (struct pt_regs *)regs) :
                          ksu_handle_execve_sucompat_internal(filename_user, orig_nr, (struct pt_regs *)regs);

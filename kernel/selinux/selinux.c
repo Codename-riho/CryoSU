@@ -358,19 +358,3 @@ bool susfs_is_current_init_domain(void)
     return is_init(current_cred());
 }
 #endif // #ifdef CONFIG_KSU_SUSFS
-
-void escape_to_root_for_adb_root(void)
-{
-    struct cred *cred = prepare_creds();
-    if (!cred) {
-        pr_err("Failed to prepare adbd's creds!\n");
-        return;
-    }
-
-    if (transive_to_domain(KERNEL_SU_CONTEXT, cred, true)) {
-        pr_err("transive domain failed.\n");
-        abort_creds(cred);
-        return;
-    }
-    commit_creds(cred);
-}

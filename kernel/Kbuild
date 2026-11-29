@@ -5,7 +5,6 @@ kernelsu-objs += policy/feature.o
 kernelsu-objs += feature/sucompat.o
 kernelsu-objs += feature/kernel_umount.o
 kernelsu-objs += feature/sulog.o
-kernelsu-objs += feature/adb_root.o
 kernelsu-objs += feature/selinux_hide/selinux_hide.o
 kernelsu-objs += feature/shell_su_adb_only.o
 kernelsu-objs += feature/module_blacklist.o

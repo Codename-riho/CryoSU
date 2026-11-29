@@ -28,7 +28,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.twotone.Article
 import androidx.compose.material.icons.automirrored.twotone.Undo
-import androidx.compose.material.icons.twotone.Adb
 import androidx.compose.material.icons.twotone.BugReport
 import androidx.compose.material.icons.twotone.Delete
 import androidx.compose.material.icons.twotone.DeleteForever
@@ -277,30 +276,6 @@ fun SettingsPage(bottomPadding: Dp) {
                                         settingsViewModel.dispatch(
                                             SettingsUiAction.SetAutoJailbreak(
                                                 value,
-                                            ),
-                                        )
-                                    },
-                                )
-                            }
-
-                            item {
-                                val adbRootSummary = when (uiState.adbRootStatus) {
-                                    "unsupported" -> stringResource(id = R.string.feature_status_unsupported_summary)
-                                    "managed" -> stringResource(id = R.string.feature_status_managed_summary)
-                                    "forced" -> stringResource(id = R.string.feature_status_forced_summary)
-                                    else -> stringResource(id = R.string.settings_adb_root_summary)
-                                }
-
-                                SettingsSwitchWidget(
-                                    icon = Icons.TwoTone.Adb,
-                                    title = stringResource(id = R.string.settings_adb_root),
-                                    description = adbRootSummary,
-                                    checked = uiState.isAdbRootEnabled,
-                                    enabled = uiState.adbRootStatus == "supported",
-                                    onCheckedChange = { enabled ->
-                                        settingsViewModel.dispatch(
-                                            SettingsUiAction.SetAdbRoot(
-                                                enabled,
                                             ),
                                         )
                                     },

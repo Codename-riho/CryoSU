@@ -192,8 +192,7 @@ class KsuCliRepository(context: Context) {
 
     fun install() {
         val start = SystemClock.elapsedRealtime()
-        val libadbroot = getNativeLibraryPath("adbroot")
-        val result = execKsud("install --libadbroot $libadbroot", true)
+        val result = execKsud("install", true)
         Log.w(TAG, "install result: $result, cost: ${SystemClock.elapsedRealtime() - start}ms")
     }
 

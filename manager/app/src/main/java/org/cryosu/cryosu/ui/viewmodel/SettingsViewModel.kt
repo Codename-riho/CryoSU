@@ -94,8 +94,6 @@ data class SettingsUiState(
     val kernelUmountStatus: String = "",
     val isKernelUmountEnabled: Boolean = false,
     val autoJailbreakEnabled: Boolean = false,
-    val adbRootStatus: String = "",
-    val isAdbRootEnabled: Boolean = false,
     val shellSuAdbOnlyStatus: String = "",
     val isShellSuAdbOnlyEnabled: Boolean = false,
     val sulogStatus: String = "",
@@ -143,7 +141,6 @@ sealed interface SettingsUiAction {
     data class SetKernelUmount(val enabled: Boolean) : SettingsUiAction
     data class SetAutoJailbreak(val enabled: Boolean) : SettingsUiAction
     data class SetSelinuxHide(val enabled: Boolean) : SettingsUiAction
-    data class SetAdbRoot(val enabled: Boolean) : SettingsUiAction
     data class SetShellSuAdbOnly(val enabled: Boolean) : SettingsUiAction
     data class SetSuLog(val enabled: Boolean) : SettingsUiAction
     data class SetDefaultUmountModules(val enabled: Boolean) : SettingsUiAction
@@ -214,12 +211,6 @@ class SettingsViewModel(
                     suStatus = platform.suStatus,
                     kernelUmountStatus = platform.kernelUmountStatus,
                     isKernelUmountEnabled = features.kernelUmountEnabled,
-                    adbRootStatus = platform.adbRootStatus,
-                    isAdbRootEnabled = if (platform.adbRootStatus == "forced") {
-                        platform.adbRootValue == 1L
-                    } else {
-                        platform.adbRootEnabled
-                    },
                     shellSuAdbOnlyStatus = platform.shellSuAdbOnlyStatus,
                     isShellSuAdbOnlyEnabled = if (platform.shellSuAdbOnlyStatus == "forced") {
                         platform.shellSuAdbOnlyValue == 1L
@@ -407,11 +398,6 @@ class SettingsViewModel(
         updatePlatformAsync(PlatformSetting.AutoJailbreak(enabled))
     }
 
-    fun handleAdbRootChange(checked: Boolean) {
-        mutableState.update { it.copy(isAdbRootEnabled = checked) }
-        updatePlatformAsync(PlatformSetting.AdbRoot(checked))
-    }
-
     fun handleShellSuAdbOnlyChange(checked: Boolean) {
         viewModelScope.launch {
             if (setShellSuAdbOnlyEnabled(checked)) {
@@ -523,7 +509,6 @@ class SettingsViewModel(
 
             is SettingsUiAction.SetSelinuxHide -> handleSelinuxHideChange(action.enabled)
 
-            is SettingsUiAction.SetAdbRoot -> handleAdbRootChange(action.enabled)
 
             is SettingsUiAction.SetShellSuAdbOnly -> handleShellSuAdbOnlyChange(action.enabled)
 

@@ -33,9 +33,6 @@ data class PlatformFeatureStatus(
     val suCompatPersistValue: Long? = null,
     val suStatus: String = "",
     val kernelUmountStatus: String = "",
-    val adbRootStatus: String = "",
-    val adbRootEnabled: Boolean = false,
-    val adbRootValue: Long? = null,
     val shellSuAdbOnlyStatus: String = "",
     val shellSuAdbOnlyPersistValue: Long? = null,
     val shellSuAdbOnlyValue: Long? = null,
@@ -83,7 +80,6 @@ sealed interface PlatformSetting {
     data class ModuleUpdateCheck(val enabled: Boolean) : PlatformSetting
     data class Locale(val tag: String) : PlatformSetting
     data class AutoJailbreak(val enabled: Boolean) : PlatformSetting
-    data class AdbRoot(val enabled: Boolean) : PlatformSetting
     data class SuCompatMode(val value: Int) : PlatformSetting
     data class BuiltinMonospaceFont(val enabled: Boolean) : PlatformSetting
     data class UseSoftReboot(val enabled: Boolean) : PlatformSetting

@@ -97,7 +97,6 @@
     <string name="settings_auto_jailbreak_summary">বুটে Permissive SELinux শনাক্ত হলে স্বয়ংক্রিয়ভাবে বিশেষাধিকার বাড়াতে Magica ব্যবহার করুন। এই অ্যাপকে অটোস্টার্ট অনুমতি দিতে হবে।</string>
     <string name="settings_soft_reboot">রিবুটের পরিবর্তে সফট রিস্টার্ট</string>
     <string name="settings_soft_reboot_summary">মডিউল ইনস্টল, আপডেট বা টগল করার সময় সম্পূর্ণ রিবুটের পরিবর্তে সফট রিস্টার্ট ব্যবহার করুন।</string>
-    <string name="settings_adb_root_summary">adbd ডেমন রুট বিশেষাধিকার নিয়ে চালান</string>
     <string name="settings_shell_su_adb_only">শেল রুট শুধু ADB-তে সীমাবদ্ধ করুন</string>
     <string name="settings_shell_su_adb_only_summary">শেলের জন্য অতিরিক্ত যাচাই সক্রিয় করুন: শুধুমাত্র adbd বা KernelSU রুট প্রসেস দ্বারা শুরু করা শেল প্রসেস রুট অ্যাক্সেস পেতে পারে</string>
     <string name="settings_selinux_hide">SELinux পরিবর্তন লুকান</string>

@@ -133,7 +133,6 @@
     <string name="get_source_code">Forráskód</string>
     <string name="get_source_code_detail">Forráskód megtekintése GitHubon</string>
     <string name="metamodule_uninstall_confirm">Biztos el akarod távolítani ezt a modult: %s? Ennek a modulnak az eltávolítása hatással lesz az összes többi modulra, és bizonyos funkciók amiket a metamodul szolgáltatott (mint például modulok által létrehozott könyvtárak fájlrendszerhez való csatolása) nem lesznek elérhetőek</string>
-    <string name="settings_adb_root_summary">Adbd daemon futtatása root jogosultsággal</string>
     <string name="settings_selinux_hide">SELinux módosítások elrejtése</string>
     <string name="settings_selinux_hide_summary">Megakadályozza, hogy az applikációk felismerjék az SELinux módosításokat</string>
     <string name="settings_selinux_hide_reboot_required">Újraindítás szükséges a módosítások érvénybelépéséhez</string>

@@ -157,7 +157,6 @@
     <string name="jailbreak_flash_warning_countdown">ดำเนินการต่อ (%1$d)</string>
     <string name="settings_auto_jailbreak">เจลเบรคอัตโนมัติ</string>
     <string name="settings_auto_jailbreak_summary">ใช้ Magica เพื่อยกระดับสิทธิ์โดยอัตโนมัติเมื่อตรวจพบ SELinux ในโหมด Permissive ขณะบูตเครื่อง จำเป็นต้องให้สิทธิ์การเริ่มทำงานอัตโนมัติแก่แอปนี้</string>
-    <string name="settings_adb_root_summary">รัน adbd daemon ด้วยสิทธิ์ root</string>
     <string name="settings_selinux_hide">ซ่อนการแก้ไข SELinux</string>
     <string name="settings_selinux_hide_summary">ป้องกันไม่ให้แอปพลิเคชันตรวจพบการแก้ไขปรับเปลี่ยน SELinux</string>
     <string name="settings_selinux_hide_reboot_required">รีบูตเพื่อให้มีผล</string>

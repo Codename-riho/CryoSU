@@ -40,7 +40,6 @@
 #ifdef CONFIG_KSU_TRACEPOINT_HOOK
 #include "hook/syscall_hook.h"
 #else
-#include "feature/adb_root.h"
 #endif
 #include "sulog/event.h"
 #include "compat/kernel_compat.h"
@@ -408,10 +407,6 @@ static inline void ksu_handle_execveat_init(const char **filename_ptr, void *arg
                 ksu_set_current_proc_unprivillege();
         }
 #endif
-        int ret = ksu_adb_root_handle_execve_manual(filename, (struct user_arg_ptr *)envp);
-        if (ret) {
-            pr_err("adb root failed: %d\n", (int)ret);
-        }
     }
 
 #ifdef CONFIG_KSU_MANUAL_HOOK

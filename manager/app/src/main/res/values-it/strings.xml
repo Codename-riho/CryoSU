@@ -179,7 +179,6 @@
     <string name="settings_auto_jailbreak_summary">Usa Magica automaticamente per aumentare i privilegi quando viene rilevato SELinux Permissivo all\'avvio. Richiede di garantire i permessi di avvio automatico a quest\'app.</string>
     <string name="settings_soft_reboot">Riavvio software invece di riavvio completo</string>
     <string name="settings_soft_reboot_summary">Usa il riavvio software invece di un riavvio completo quando si installa, aggiorna, o quando si attivano/disattivano moduli.</string>
-    <string name="settings_adb_root_summary">Avvia il demone adbd con privilegi di root</string>
     <string name="profile_namespace_inherited">Ereditato</string>
     <string name="profile_namespace_global">Globale</string>
     <string name="profile_namespace_individual">Individuale</string>

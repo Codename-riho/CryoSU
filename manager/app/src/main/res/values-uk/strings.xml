@@ -83,7 +83,6 @@
     <string name="jailbreak_flash_warning_countdown">Продовжити (%1$d)</string>
     <string name="settings_auto_jailbreak">Автоматичний Jailbreak</string>
     <string name="settings_auto_jailbreak_summary">Автоматично використовувати Magica для підвищення привілеїв при виявленні дозвільного SELinux під час завантаження. Потрібно надати цьому додатку дозвіл на автозапуск.</string>
-    <string name="settings_adb_root_summary">Запускати демон adbd з правами root</string>
     <string name="settings_selinux_hide">Приховати зміни SELinux</string>
     <string name="settings_selinux_hide_summary">Запобігти виявленню додатками змін SELinux</string>
     <string name="settings_selinux_hide_reboot_required">Для застосування перезавантажте пристрій</string>

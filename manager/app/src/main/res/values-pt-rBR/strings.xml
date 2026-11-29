@@ -155,7 +155,6 @@
     <string name="jailbreak_flash_warning_countdown">Continuar (%1$d)</string>
     <string name="settings_auto_jailbreak">Desbloqueio automático</string>
     <string name="settings_auto_jailbreak_summary">Use o Magica automaticamente para elevar privilégios quando o SELinux permissivo for detectado na inicialização. Requer a concessão de permissão de inicialização automática para este aplicativo.</string>
-    <string name="settings_adb_root_summary">Execute o daemon adbd com privilégios de root</string>
     <string name="settings_selinux_hide">Ocultar modificação do SELinux</string>
     <string name="settings_selinux_hide_summary">Impedir que os aplicativos detectem modificações do SELinux</string>
     <string name="settings_selinux_hide_reboot_required">Reinicie para que as alterações tenham efeito</string>

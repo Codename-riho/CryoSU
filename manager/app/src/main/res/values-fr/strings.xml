@@ -222,7 +222,6 @@
     <string name="jailbreak_timeout">Le jailbreak a peut-être échoué, consulter les journaux</string>
     <string name="jailbreak_flash_warning">Appareil en **mode jailbreak**. Flasher une partition sur un appareil avec un **bootloader verrouillé** désactivera AVB (Android Verified Boot) et pourrait **empêcher le démarrage** de l\'appareil.\n\nVérifier que le bootloader de cet appareil est déverrouillé avant de continuer !</string>
     <string name="settings_auto_jailbreak_summary">Utilise automatiquement Magica pour l\'élévation de privilèges lorsque SELinux en mode permissif est détecté au démarrage. Nécessite l\'autorisation de démarrage automatique pour cette application.</string>
-    <string name="settings_adb_root_summary">Exécute le démon adbd avec les privilèges root</string>
     <string name="settings_selinux_hide">Dissimulation des modifications SELinux</string>
     <string name="settings_selinux_hide_summary">Empêche les applications de détecter les modifications SELinux</string>
     <string name="settings_selinux_hide_reboot_required">Redémarrer pour appliquer les modifications</string>

@@ -75,8 +75,6 @@ bool susfs_is_current_init_domain(void);
 void susfs_set_priv_app_sid(void);
 #endif // #ifdef CONFIG_KSU_SUSFS
 
-void escape_to_root_for_adb_root();
-
 struct inode;
 struct inode_security_struct;
 struct inode_security_struct *ksu_selinux_inode(const struct inode *inode);

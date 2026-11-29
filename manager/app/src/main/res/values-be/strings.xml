@@ -85,7 +85,6 @@
     <string name="settings_auto_jailbreak_summary">Аўтаматычна выкарыстоўваць Magica для павышэння прывілеяў, калі пры загрузцы выяўляецца дазвольны SELinux. Патрабуецца даць гэтаму дадатку дазвол на аўтазапуск.</string>
     <string name="settings_soft_reboot">Мяккі перазапуск замест перазагрузкі</string>
     <string name="settings_soft_reboot_summary">Выкарыстоўвайце мяккі перазапуск замест поўнага перазапуску пры ўсталёўцы, абнаўленні або пераключэнні модуляў.</string>
-    <string name="settings_adb_root_summary">Запусціць дэман adbd з правамі root</string>
     <string name="settings_selinux_hide">Схаваць мадыфікацыю SELinux</string>
     <string name="settings_selinux_hide_summary">Забараніць праграмам выяўляць мадыфікацыі SELinux</string>
     <string name="settings_selinux_hide_reboot_required">Перазагрузіце, каб змены ўступілі ў сілу</string>

@@ -6,7 +6,6 @@ import android.content.pm.PackageManager
 import android.content.res.Configuration
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
-import com.topjohnwu.superuser.ShellUtils
 import java.security.SecureRandom
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -203,8 +202,6 @@ class SettingsPlatformRepository(
 
             is PlatformSetting.AutoJailbreak -> setAutoJailbreak(setting.enabled)
 
-            is PlatformSetting.AdbRoot -> setAdbRoot(setting.enabled)
-
             is PlatformSetting.SuCompatMode -> settings.putInt("su_compat_mode", setting.value)
 
             is PlatformSetting.BuiltinMonospaceFont -> {
@@ -242,15 +239,6 @@ class SettingsPlatformRepository(
             kernelUmountStatus = runCatching {
                 ksuCliRepository.getFeatureStatus("kernel_umount")
             }.getOrDefault(""),
-            adbRootStatus = runCatching {
-                ksuCliRepository.getFeatureStatus("adb_root")
-            }.getOrDefault(""),
-            adbRootEnabled = runCatching {
-                ksuCliRepository.getFeaturePersistValue("adb_root") == 1L
-            }.getOrDefault(false),
-            adbRootValue = runCatching {
-                ksuCliRepository.getFeatureValue("adb_root")
-            }.getOrNull(),
             shellSuAdbOnlyStatus = runCatching {
                 ksuCliRepository.getFeatureStatus("shell_su_adb_only")
             }.getOrDefault(""),
@@ -328,13 +316,6 @@ class SettingsPlatformRepository(
             PackageManager.DONT_KILL_APP,
         )
         settings.putBoolean("auto_jailbreak", enabled)
-    }
-
-    private fun setAdbRoot(enabled: Boolean) {
-        if (ksuCliRepository.execKsud("feature set adb_root ${if (enabled) 1 else 0}", true)) {
-            ShellUtils.fastCmd("setprop ctl.restart adbd")
-            ksuCliRepository.execKsud("feature save", true)
-        }
     }
 
     private fun toggleLauncherIcon(useAlt: Boolean) {

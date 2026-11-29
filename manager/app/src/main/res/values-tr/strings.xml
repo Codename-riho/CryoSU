@@ -83,7 +83,6 @@
     <string name="jailbreak_flash_warning_countdown">Devam et (%1$d)</string>
     <string name="settings_auto_jailbreak">Otomatik jailbreak</string>
     <string name="settings_auto_jailbreak_summary">Boot sırasında SELinux durumu Permissive olarak algılanırsa otomatik olarak Magica\'yı kullanıp yetkileri yükseltir. Uygulamaya otomatik başlatma izni vermeyi gerektirir.</string>
-    <string name="settings_adb_root_summary">Adbd arka plan hizmetini root yetkisi ile çalıştır</string>
     <string name="reboot_to_apply">Etkili olması için yeniden başlatın</string>
     <string name="module_magisk_conflict">Modüller Magisk\'le çakıştığı için kullanılamıyor!</string>
     <string name="home_learn_kernelsu">KernelSU\'yu öğrenin</string>

@@ -91,7 +91,6 @@
     <string name="settings_auto_jailbreak_summary">Automatski koristi Magica za podizanje nivoa privilegija kada se pri pokretanju sistema otkrije SELinux u režimu Permissive. Zahteva da ovoj aplikaciji odobrite dozvolu za automatsko pokretanje.</string>
     <string name="settings_soft_reboot">Meko restartovanje umesto ponovnog pokretanja</string>
     <string name="settings_soft_reboot_summary">Koristi meko restartovanje umesto potpunog ponovnog pokretanja sistema prilikom instaliranja, ažuriranja, ili uključivanja i isključivanja modula</string>
-    <string name="settings_adb_root_summary">Pokreni ADB demon sa root privilegijama</string>
     <string name="settings_selinux_hide">Sakrij izmenu SELinux-a</string>
     <string name="install_force_backup">Napravi rezervnu kopiju kao originalnu sliku</string>
     <string name="install_force_backup_summary">Uverite se da je izabrana boot slika originalna slika</string>
