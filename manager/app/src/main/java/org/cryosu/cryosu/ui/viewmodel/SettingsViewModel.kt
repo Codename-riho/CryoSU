@@ -509,7 +509,6 @@ class SettingsViewModel(
 
             is SettingsUiAction.SetSelinuxHide -> handleSelinuxHideChange(action.enabled)
 
-
             is SettingsUiAction.SetShellSuAdbOnly -> handleShellSuAdbOnlyChange(action.enabled)
 
             is SettingsUiAction.SetSuLog -> handleSuLogChange(action.enabled)
