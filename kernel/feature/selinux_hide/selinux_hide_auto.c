@@ -1214,6 +1214,24 @@ out_unlock:
     return rc;
 }
 
+// Types that are genuinely compiled into the ROM's own sepolicy (so they are
+// not absent from backup_pol like the injected ksu/magisk/etc types above),
+// but should still be reported as unknown to apps querying attr/current.
+static const char *const ksu_selinux_hide_denylisted_types[] = {
+    "adbroot",
+};
+
+static bool ksu_selinux_hide_is_denylisted_type(const char *type_name)
+{
+    int i;
+
+    for (i = 0; i < ARRAY_SIZE(ksu_selinux_hide_denylisted_types); i++) {
+        if (!strcmp(type_name, ksu_selinux_hide_denylisted_types[i]))
+            return true;
+    }
+    return false;
+}
+
 /*
  * Caveat:  Mutates scontext.
  */
@@ -1282,9 +1300,9 @@ static int backup_string_to_context_struct(struct policydb *pol, struct policydb
     oldc = *p;
     *p++ = 0;
 
-    // ksu types fail like unknown types
+    // ksu types fail like unknown types; so do a few real ROM types we choose to hide
     typdatum = symtab_search(&pol->p_types, scontextp);
-    if (!typdatum || typdatum->attribute)
+    if (!typdatum || typdatum->attribute || ksu_selinux_hide_is_denylisted_type(scontextp))
         goto out;
 
     is_original = ksu_type_is_original(live_pol, policy_generation, typdatum->value);
