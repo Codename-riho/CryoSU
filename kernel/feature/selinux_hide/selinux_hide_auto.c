@@ -32,6 +32,63 @@
 
 static bool ksu_selinux_hide_keep_backup __read_mostly = false;
 
+// Types that are genuinely compiled into the ROM's own sepolicy (so they are
+// not absent from backup_pol like the injected ksu/magisk/etc types above),
+// but should still be reported as unknown to apps probing type validity.
+// Shared by every entry point that answers a context/type query against
+// backup_pol: the attr/current setprocattr path (backup_string_to_context_struct,
+// below) AND the raw /sys/fs/selinux/context and /sys/fs/selinux/access nodes
+// (my_write_context/my_write_access), which call straight into the unwrapped
+// security_context_to_sid_with_policy() and so bypass that function entirely.
+static const char *const ksu_selinux_hide_denylisted_types[] = {
+    "adbroot",
+};
+
+static bool ksu_selinux_hide_is_denylisted_type(const char *type_name)
+{
+    int i;
+
+    for (i = 0; i < ARRAY_SIZE(ksu_selinux_hide_denylisted_types); i++) {
+        if (!strcmp(type_name, ksu_selinux_hide_denylisted_types[i]))
+            return true;
+    }
+    return false;
+}
+
+// scontext/len as handed to the raw selinuxfs nodes: not guaranteed NUL
+// terminated, "user:role:type[:sensitivity[:categories]]". Extracts just the
+// type field (bounded by len) and checks it against the denylist above.
+static bool ksu_selinux_hide_raw_context_is_denylisted(const char *scontext, size_t len)
+{
+    const char *p = scontext;
+    const char *end = scontext + len;
+    int field = 0;
+
+    while (p < end) {
+        const char *type_start;
+        const char *q = p;
+
+        while (q < end && *q != ':')
+            q++;
+        if (field == 2) {
+            type_start = p;
+            size_t type_len = q - type_start;
+            char type_buf[64];
+
+            if (type_len == 0 || type_len >= sizeof(type_buf))
+                return false;
+            memcpy(type_buf, type_start, type_len);
+            type_buf[type_len] = '\0';
+            return ksu_selinux_hide_is_denylisted_type(type_buf);
+        }
+        if (q >= end)
+            break;
+        p = q + 1;
+        field++;
+    }
+    return false;
+}
+
 #if LINUX_VERSION_CODE < KERNEL_VERSION(5, 10, 0) && !defined(KSU_COMPAT_HAS_SELINUX_POLICY_STRUCT)
 static int ksu_security_context_to_sid(struct policydb *policydb, struct sidtab *sidtab, const char *scontext,
                                        u32 scontext_len, u32 *sid, u32 def_sid, gfp_t gfp_flags, u32 *orig_sid_p,
@@ -203,6 +260,14 @@ static ssize_t my_write_context(struct file *file, char *buf, size_t size)
     if (length)
         goto out;
 
+    // Reject denylisted ROM-native types (e.g. adbroot) the same way an
+    // unknown/ksu-injected type would fail below, before we ever touch the
+    // unwrapped backup_sepolicy lookup that has no such per-type logic.
+    if (ksu_selinux_hide_raw_context_is_denylisted(buf, size)) {
+        length = -EINVAL;
+        goto out;
+    }
+
 #if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 10, 0) || defined(KSU_COMPAT_HAS_SELINUX_POLICY_STRUCT)
     length = security_context_to_sid_with_policy(backup_sepolicy, buf, size, &sid, SECSID_NULL, GFP_KERNEL, NULL, NULL);
     if (length) {
@@ -270,6 +335,15 @@ static ssize_t my_write_access(struct file *file, char *buf, size_t size)
 
     sconlen = strlen(scon);
     tconlen = strlen(tcon);
+
+    // Same denylist gate as my_write_context(): neither side of the access
+    // check should be allowed to resolve a denylisted ROM-native type via
+    // the unwrapped backup_sepolicy lookup below.
+    if (ksu_selinux_hide_raw_context_is_denylisted(scon, sconlen) ||
+        ksu_selinux_hide_raw_context_is_denylisted(tcon, tconlen)) {
+        length = -EINVAL;
+        goto out;
+    }
 
 #if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 10, 0) || defined(KSU_COMPAT_HAS_SELINUX_POLICY_STRUCT)
     length =
@@ -1212,24 +1286,6 @@ out_unlock:
         *orig_rc_p = orig_rc;
     kfree(scontext2);
     return rc;
-}
-
-// Types that are genuinely compiled into the ROM's own sepolicy (so they are
-// not absent from backup_pol like the injected ksu/magisk/etc types above),
-// but should still be reported as unknown to apps querying attr/current.
-static const char *const ksu_selinux_hide_denylisted_types[] = {
-    "adbroot",
-};
-
-static bool ksu_selinux_hide_is_denylisted_type(const char *type_name)
-{
-    int i;
-
-    for (i = 0; i < ARRAY_SIZE(ksu_selinux_hide_denylisted_types); i++) {
-        if (!strcmp(type_name, ksu_selinux_hide_denylisted_types[i]))
-            return true;
-    }
-    return false;
 }
 
 /*
